@@ -244,13 +244,24 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _errorMessage;
 
   void _login() {
-    if (_emailController.text.trim().isEmpty ||
-        _passwordController.text.trim().isEmpty) {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    if (email.isEmpty || password.isEmpty) {
       setState(() {
         _errorMessage = 'Please enter both your email and password.';
       });
       return;
     }
+
+    if (!email.contains('@')) {
+      setState(() {
+        _errorMessage = 'Please enter a valid email address with an @ symbol.';
+      });
+      return;
+    }
+
+    _errorMessage = null;
 
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
